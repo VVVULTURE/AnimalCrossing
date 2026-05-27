@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: acww-emulator
+    env: node
+    # "starter" = 512MB RAM, 0.5 CPU — minimum for NDS emulation
+    # Upgrade to "standard" (1 CPU) if still laggy — ~$7/mo
+    plan: starter
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
